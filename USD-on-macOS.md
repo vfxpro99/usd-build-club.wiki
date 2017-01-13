@@ -19,7 +19,7 @@ Run the following in your projects directory:
   mkdir stage
   cd stage
   ../usd-build-club/build-prerequisites-macos.sh
-  ../usd-build-club/configure.sh Xcode
+  ../usd-build-club/configure-macos.sh Xcode
   cmake --build . --target install --config Release
 ```
 
