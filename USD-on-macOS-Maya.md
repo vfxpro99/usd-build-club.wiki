@@ -25,18 +25,20 @@ Then, run the script.
   ../usd-build-club/build-macos-maya.sh
 ```
 
-Finally, Modify Maya.env at 
+The script will package the plug in at the location
 
 ```
-~/Library/Preferences/Autodesk/maya/2017/Maya.env
-``` 
-according to the directions at http://graphics.pixar.com/usd/docs/Maya-USD-Plugins.html.
-Since Maya does not expand tilde for user home directory, typical settings are -
+/tmp/maya-usd
+```
 
-````
-MAYA_PLUG_IN_PATH=$MAYA_PLUGIN_PATH:/Users/vfxpro99/Library/Pixar/USD_maya/local/third_party/maya/plugin/
-MAYA_SCRIPT_PATH=$MAYA_SCRIPT_PATH:/Users/vfxpro99/Library/Pixar/USD_maya/local/third_party/maya/share/usd/plugins/usdMaya/resources/
-PYTHONPATH=$PYTHONPATH:/Users/vfxpro99/Library/Pixar/USD_maya/local/lib/python/
+The final bit of business is to make the plugin relocatable. Run
+```
+../usd-build-club/maya/maya-rpath.py
+```
+
+Follow the instructions in
+```
+/tmp/maya-usd/README.txt
 ```
 
 Open Maya and open the Plugin manager, found at Windows > Settings/Preferences > Plugin-manager.
