@@ -19,6 +19,7 @@ Run the following in your projects directory:
   mkdir stage
   cd stage
   ../usd-build-club/build-prerequisites-macos.sh
+  pip install -U pyside
   ../usd-build-club/configure-macos.sh Xcode
   cmake --build . --target install --config Release
 ```
