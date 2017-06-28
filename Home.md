@@ -1,6 +1,6 @@
 #USD build club
 
-[Building USD on macOS Sierra](https://github.com/vfxpro99/usd-build-club/wiki/USD-on-macOS)
+[Building USD on macOS](https://github.com/vfxpro99/usd-build-club/wiki/USD-on-macOS)
 
 [Building the Maya USD plugin on macOS Sierra](https://github.com/vfxpro99/usd-build-club/wiki/USD-on-macOS-Maya)
 
