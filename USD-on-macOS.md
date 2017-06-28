@@ -1,5 +1,66 @@
+The official Pixar script is a quick and easy way to get an out
+of the box USD build going using official distributions of the
+various dependencies. Build club is useful when a USD build
+has to be built in Debug mode, or if specific third party library
+versions are required.
 
-#Building USD on macOS
+Building USD on macOS with the official script
+----------------------------------------------
+
+These instructions vary from Pixar's in that it uses homebrew to
+install PyQt rather than macports. The reason for that is that macports
+sets up an alternative python environment, but some users need system
+python to work with USD. These steps allow for that.
+
+````
+cd $HOME
+mkdir Projects
+cd Projects
+mkdir Pixar
+cd Pixar
+git clone https://github.com/PixarAnimationStudios/USD
+cd USD
+git checkout dev
+cd ..
+````
+
+Next, a brew install of qt4 & pyside
+
+````
+brew install cartr/qt4/qt
+brew install cartr/qt4/pyside
+brew install cartr/qt4/pyside-tools
+````
+
+Set PYTHONPATH environment variable
+
+````
+export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python2.7/site-packages
+````
+
+Run the build_usd.py build script
+
+````
+python USD/build_scripts/build_usd.py -v -v -v $HOME/Projects/Pixar/BUILD/USD
+````
+
+Set up environment variables
+
+````
+export PYTHONPATH=$PYTHONPATH:$HOME/Projects/Pixar/BUILD/USD/lib/python
+export PATH=$PATH:$HOME/Projects/Pixar/BUILD/USD/bin
+````
+
+And test:
+
+````
+usdview ./USD/extras/usd/tutorials/convertingLayerFormats/Sphere.usda
+````
+
+Using build club to build USD
+-----------------------------
+
+Building USD on macOS
 ---------------------
 
 Building USD this way will create a local cache of all the libraries
@@ -24,7 +85,7 @@ Run the following in your projects directory:
   cmake --build . --target install --config Release
 ```
 
-#Building USD on macOS - Experimental
+Building USD on macOS - Experimental
 ------------------------------------
 
 Building USD this way will create a local cache of all the libraries
@@ -42,7 +103,7 @@ Run the following in your project directory:
   ../usd-build-club/build-macos.sh
 ```
 
-#Building USD on macOS using Brew
+Building USD on macOS using Brew
 --------------------------------
 
 Building USD on macOS using Brew will install brew, USD's prerequisites,
