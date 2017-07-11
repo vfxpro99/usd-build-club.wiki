@@ -13,7 +13,7 @@ sets up an alternative python environment, but some users need system
 python to work with USD. These steps allow for that.
 
 Prerequisites - PyQt and cmake
-------------------------------
+----------------------------------------
 If you choose to install these with homebrew -
 
 ````
@@ -22,6 +22,17 @@ brew install cartr/qt4/qt
 brew install cartr/qt4/pyside
 brew install cartr/qt4/pyside-tools
 ````
+
+Prerequisites - PyOpenGL
+------------------------
+The Pixar script will use pip to install PyOpenGL, but more likely than not, it will fail due to permissions. It's easy enough to do it manually:
+
+```
+pip install PyOpenGL
+```
+You may need sudo.
+
+
 
 If necessary, set the PYTHONPATH environment variable so that cmake can find PyQt:
 
