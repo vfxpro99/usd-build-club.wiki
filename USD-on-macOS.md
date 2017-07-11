@@ -25,7 +25,7 @@ brew install cartr/qt4/pyside-tools
 
 Prerequisites - PyOpenGL
 ------------------------
-The Pixar script will use pip to install PyOpenGL, but more likely than not, it will fail due to permissions. It's easy enough to do it manually:
+The Pixar script will use pip to install PyOpenGL, but more likely than not, it will fail due to permissions, or attempting to install for a weird version, like Python 3.5. It's easy enough to do it manually:
 
 ```
 pip install PyOpenGL
