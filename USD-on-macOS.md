@@ -12,6 +12,25 @@ install PyQt rather than macports. The reason for that is that macports
 sets up an alternative python environment, but some users need system
 python to work with USD. These steps allow for that.
 
+Prerequisites - PyQt and cmake
+------------------------------
+If you choose to install these with homebrew -
+
+````
+brew install cmake
+brew install cartr/qt4/qt
+brew install cartr/qt4/pyside
+brew install cartr/qt4/pyside-tools
+````
+
+If necessary, set the PYTHONPATH environment variable so that cmake can find PyQt:
+
+````
+export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python2.7/site-packages
+````
+
+Set up to build in ~/Projects/Pixar/USD:
+
 ````
 cd $HOME
 mkdir Projects
@@ -24,27 +43,13 @@ git checkout dev
 cd ..
 ````
 
-Next, a brew install of qt4 & pyside
-
-````
-brew install cartr/qt4/qt
-brew install cartr/qt4/pyside
-brew install cartr/qt4/pyside-tools
-````
-
-Set PYTHONPATH environment variable
-
-````
-export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python2.7/site-packages
-````
-
 Run the build_usd.py build script
 
 ````
-python USD/build_scripts/build_usd.py -v -v -v $HOME/Projects/Pixar/BUILD/USD
+python USD/build_scripts/build_usd.py -v $HOME/Projects/Pixar/BUILD/USD
 ````
 
-Set up environment variables
+If the build succeeded, set up environment variables so that the USD binaries and python bindings can be found:
 
 ````
 export PYTHONPATH=$PYTHONPATH:$HOME/Projects/Pixar/BUILD/USD/lib/python
@@ -56,6 +61,9 @@ And test:
 ````
 usdview ./USD/extras/usd/tutorials/convertingLayerFormats/Sphere.usda
 ````
+
+
+
 
 Using build club to build USD
 -----------------------------
