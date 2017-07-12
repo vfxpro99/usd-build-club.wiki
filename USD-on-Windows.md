@@ -14,11 +14,6 @@ Prereqs:
  1. Install 7-Zip, make sure 7z is on your %PATH% in the working terminal
  1. Download & unzip win-flex and bison from https://sourceforge.net/projects/winflexbison/, put them in the %PATH%.
 
-Qt is no longer required for a build of USD, or usdview. PySide is sufficient, so the next two steps can be omitted.
-
- 1. Download Qt via the binary installer, default install works at the time of this writing
- 1. Ensure qmake.exe is on the %PATH% in the working terminal
-
 Run the commands below in a **64-bit VS2015** Developer command prompt.
 
 Please note that the HDF5 integer and floating point detection logic works
