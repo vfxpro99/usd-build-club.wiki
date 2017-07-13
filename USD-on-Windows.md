@@ -2,6 +2,7 @@
 
 #Building USD on Windows
 -----------------------
+Whether you build USD with build club, or Pixar's script you are going to need some prerequisites. Before you start, make sure the following are satisfied:
 
 Prereqs:
  1. Install Python 2.7.x and Pip. When using the python.msi installer, installing pip, and putting Python in %PATH% are both options that should be selected.
@@ -12,7 +13,15 @@ Prereqs:
  1. Install CMake and make sure its on your %PATH%
  1. Install NASM from http://www.nasm.us/. Make sure it's on your %PATH% in the working terminal
  1. Install 7-Zip, make sure 7z is on your %PATH% in the working terminal
- 1. Download & unzip win-flex and bison from https://sourceforge.net/projects/winflexbison/, put them in the %PATH%.
+ 1. Optional: Download & unzip win-flex and bison from https://sourceforge.net/projects/winflexbison/, put them in the %PATH%.
+
+pixar method
+------------
+
+Once the prerequisites above have been satisfied, follow the instructions in the USD readme.
+
+build club method
+-----------------
 
 Run the commands below in a **64-bit VS2015** Developer command prompt.
 
