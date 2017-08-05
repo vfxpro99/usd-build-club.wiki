@@ -1,6 +1,6 @@
 
 
-#Building USD on Windows
+Building USD on Windows
 -----------------------
 Whether you build USD with build club, or Pixar's script you are going to need some prerequisites. Before you start, make sure the following are satisfied:
 
@@ -19,6 +19,9 @@ pixar method
 ------------
 
 Once the prerequisites above have been satisfied, follow the instructions in the USD readme.
+
+https://github.com/PixarAnimationStudios/USD/#3-run-the-script
+
 
 build club method
 -----------------
