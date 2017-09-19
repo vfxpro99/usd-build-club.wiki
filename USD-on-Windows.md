@@ -5,7 +5,7 @@ Building USD on Windows
 Whether you build USD with build club, or Pixar's script you are going to need some prerequisites. Before you start, make sure the following are satisfied:
 
 Prereqs:
- 1. Install Python 2.7.x and Pip. When using the python.msi installer, installing pip, and putting Python in %PATH% are both options that should be selected.
+ 1. Install the 64 bit version of Python 2.7.x and Pip. When using the python.msi installer, installing pip, and putting Python in %PATH% are both options that should be selected.
  1. pip install PySide
  1. pip install pyd (unclear if this is necessary or not)
  1. pip install pyopengl (required for usdview)
@@ -13,7 +13,11 @@ Prereqs:
  1. Install CMake and make sure its on your %PATH%
  1. Install NASM from http://www.nasm.us/. Make sure it's on your %PATH% in the working terminal
  1. Install 7-Zip, make sure 7z is on your %PATH% in the working terminal
- 1. Optional: Download & unzip win-flex and bison from https://sourceforge.net/projects/winflexbison/, put them in the %PATH%.
+
+If you are going to develop your own schemas, then you will also need flex and bison. They are not required to build and use USD using only the standard schemas.
+
+ 1. Download & unzip win-flex and bison from https://sourceforge.net/projects/winflexbison/, put them in the %PATH%.
+
 
 pixar method
 ------------
