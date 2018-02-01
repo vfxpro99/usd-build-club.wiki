@@ -9,7 +9,7 @@ Prereqs:
  1. pip install PySide
  1. pip install pyopengl (required for usdview)
  1. Ensure PySide tools (in python27/scripts) are visible on %PATH%. pip probably put it there already.
- 1. Install CMake and make sure its on your %PATH%. The cmake version must be at least 3.10.1 due to breaking changes with vs2017 and boost; cmake won't be able to detect boost otherwise.
+ 1. Install CMake and make sure its on your %PATH%. The cmake version must be at least 3.10.1 due to breaking changes with vs2017 and boost; cmake won't be able to detect bosos
  1. Install NASM from http://www.nasm.us/. Make sure it's on your %PATH% in the working terminal
  1. Install 7-Zip, make sure 7z is on your %PATH% in the working terminal
 
