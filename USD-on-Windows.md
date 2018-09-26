@@ -31,11 +31,12 @@ build club method
 
 Run the commands below in a **64-bit VS2015** Developer command prompt.
 
-Please note that the HDF5 integer and floating point detection logic works
-by failing and MSVC will pop up numerous Assertion dialogs. Thus, it's necessary
-to "Ignore" and "Cancel" each and every one of them. This party game is super
-annoying, and HDF5 support in Alembic is being phased out. For the moment, Alembic
-is being compiled without HDF5 support.
+Side note about Alembic: For the moment, Alembic is being compiled without HDF5 support. The reason is that
+the HDF5 integer and floating point detection logic works by forcing failures and
+watching for them. This makes MSVC pop up numerous Assertion dialogs, forcing you,
+the developer to "Ignore" and "Cancel" each and every one of them. This party game is super
+annoying, and HDF5 support in Alembic is being phased out, so build club builds Alembic
+without HDF5 support.
 
 ```
   mkdir Projects
