@@ -38,7 +38,7 @@ the developer to "Ignore" and "Cancel" each and every one of them. This party ga
 annoying, and HDF5 support in Alembic is being phased out, so build club builds Alembic
 without HDF5 support.
 
-```
+```cmd
   mkdir Projects
   cd Projects
     git clone https://github.com/PixarAnimationStudios/USD.git
@@ -49,6 +49,9 @@ without HDF5 support.
   mkdir stage
   cd stage
   ..\usd-build-club\build-prerequisites-vs2017.cmd
+```
+Still in the stage directory, continue:
+```cmd
   ..\usd-build-club\configure-windows.cmd
   cd prereq\build\USD
   cmake --build . --target install --config Release -- /maxcpucount:16
