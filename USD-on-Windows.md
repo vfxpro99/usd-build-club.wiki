@@ -53,6 +53,9 @@ without HDF5 support.
 Still in the stage directory, continue:
 ```cmd
   ..\usd-build-club\configure-windows.cmd
+```
+The previous command will leave you in stage/build/USD. In that directory, continue:
+```cmd
   cmake --build . --target install --config Release -- /maxcpucount:16
 ```
 
