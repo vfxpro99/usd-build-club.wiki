@@ -47,7 +47,7 @@ is being compiled without HDF5 support.
   git clone https://github.com/vfxpro99/usd-build-club.git
   mkdir stage
   cd stage
-  ..\usd-build-club\build-prerequisites-windows.cmd
+  ..\usd-build-club\build-prerequisites-vs2017.cmd
   ..\usd-build-club\configure-windows.cmd
   cd prereq\build\USD
   cmake --build . --target install --config Release -- /maxcpucount:16
