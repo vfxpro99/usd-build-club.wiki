@@ -53,7 +53,6 @@ without HDF5 support.
 Still in the stage directory, continue:
 ```cmd
   ..\usd-build-club\configure-windows.cmd
-  cd prereq\build\USD
   cmake --build . --target install --config Release -- /maxcpucount:16
 ```
 
