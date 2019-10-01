@@ -14,31 +14,25 @@ python to work with USD. These steps allow for that.
 
 Prerequisites - PyQt and cmake
 ----------------------------------------
-If you choose to install these with homebrew -
+homebrew is one way to install an update to cmake.
 
 ````
 brew install cmake
-brew install cartr/qt4/qt
-brew install cartr/qt4/pyside
-brew install cartr/qt4/pyside-tools
 ````
+Use pip to install pyside2.
+
+```
+sudo pip install pyside2
+```
+
 
 Prerequisites - PyOpenGL
 ------------------------
 The Pixar script will use pip to install PyOpenGL, but more likely than not, it will fail due to permissions, or attempting to install for a weird version, like Python 3.5. It's easy enough to do it manually:
 
 ```
-pip install PyOpenGL
+sudo pip install PyOpenGL
 ```
-You may need sudo.
-
-
-
-If necessary, set the PYTHONPATH environment variable so that cmake can find PyQt:
-
-````
-export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python2.7/site-packages
-````
 
 Set up to build in ~/Projects/Pixar/USD:
 
@@ -60,12 +54,8 @@ Run the build_usd.py build script
 python USD/build_scripts/build_usd.py -v $HOME/Projects/Pixar/BUILD/USD
 ````
 
-If the build succeeded, set up environment variables so that the USD binaries and python bindings can be found:
+If the build succeeded, set up environment variables so that the USD binaries and python bindings can be found. The Pixar script will emit the variables and settings you need to set.
 
-````
-export PYTHONPATH=$PYTHONPATH:$HOME/Projects/Pixar/BUILD/USD/lib/python
-export PATH=$PATH:$HOME/Projects/Pixar/BUILD/USD/bin
-````
 
 And test:
 
@@ -99,7 +89,8 @@ Run the following in your projects directory:
   mkdir stage
   cd stage
   ../usd-build-club/build-prerequisites-macos.sh
-  pip install -U pyside
+  sudo pip install -U pyside
+  sudo pip install -U pyopengl
   ../usd-build-club/configure-macos.sh Xcode
   cmake --build . --target install --config Release
 ```
