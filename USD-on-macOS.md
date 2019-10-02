@@ -1,40 +1,24 @@
-The official Pixar script is a quick and easy way to get an out
-of the box USD build going using official distributions of the
-various dependencies. Build club is useful when a USD build
-has to be built in Debug mode, or if specific third party library
-versions are required.
 
 Building USD on macOS with the official script
-----------------------------------------------
+==============================================
 
-These instructions vary from Pixar's in that it uses homebrew to
-install PyQt rather than macports. The reason for that is that macports
-sets up an alternative python environment, but some users need system
-python to work with USD. These steps allow for that.
+The Pixar build script (https://github.com/PixarAnimationStudios/usd#getting-and-building-the-code) is a quick and easy way to get an out
+of the box USD build going using official distributions of the various dependencies.
 
-Prerequisites - PyQt and cmake
-----------------------------------------
-homebrew is one way to install an update to cmake.
+As a brief addendum to those instructions, homebrew is one way to install an update to cmake.
 
 ````
 brew install cmake
 ````
-Use pip to install pyside2.
+
+Use sudo pip to install pyside2 and pyopengl.
 
 ```
 sudo pip install pyside2
+sudo pip install pyopengl
 ```
 
-
-Prerequisites - PyOpenGL
-------------------------
-The Pixar script will use pip to install PyOpenGL, but more likely than not, it will fail due to permissions, or attempting to install for a weird version, like Python 3.5. It's easy enough to do it manually:
-
-```
-sudo pip install PyOpenGL
-```
-
-Set up to build in ~/Projects/Pixar/USD:
+Set up to build in ~/Projects/Pixar/USD, 
 
 ````
 cd $HOME
@@ -67,7 +51,7 @@ usdview ./USD/extras/usd/tutorials/convertingLayerFormats/Sphere.usda
 
 
 Using build club to build USD
------------------------------
+=============================
 
 Building USD on macOS
 ---------------------
@@ -96,7 +80,7 @@ Run the following in your projects directory:
 ```
 
 Building USD on macOS - Experimental
-------------------------------------
+====================================
 
 Building USD this way will create a local cache of all the libraries
 USD depends on as well as USD itself.
@@ -114,7 +98,7 @@ Run the following in your project directory:
 ```
 
 Building USD on macOS using Brew
---------------------------------
+================================
 
 Building USD on macOS using Brew will install brew, USD's prerequisites,
 USD, and a local copy of python in your stage directory.
