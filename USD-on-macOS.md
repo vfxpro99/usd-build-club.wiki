@@ -11,11 +11,12 @@ As a brief addendum to those instructions, homebrew is one way to install an upd
 brew install cmake
 ````
 
-Use sudo pip to install pyside2 and pyopengl.
+Use sudo pip to install necessary python libraries.
 
 ```
 sudo pip install pyside2
 sudo pip install pyopengl
+sudo pip install jinja2
 ```
 
 Set up to build in ~/Projects/Pixar/USD, 
@@ -75,6 +76,7 @@ Run the following in your projects directory:
   ../usd-build-club/build-prerequisites-macos.sh
   sudo pip install -U pyside
   sudo pip install -U pyopengl
+  sudo pip install -U jinja2
   ../usd-build-club/configure-macos.sh Xcode
   cmake --build . --target install --config Release
 ```
