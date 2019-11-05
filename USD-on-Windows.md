@@ -8,7 +8,7 @@ Prereqs:
  1. Install the 64 bit version of Python 2.7.x and Pip. When using the python.msi installer, installing pip, and putting Python in %PATH% are both options that should be selected.
  1. pip install PySide
  1. pip install pyopengl (required for usdview)
- 1. pip install jinja
+ 1. pip install jinja2
  1. Ensure PySide tools (in python27/scripts) are visible on %PATH%. pip probably put it there already.
  1. Install CMake and make sure its on your %PATH%. The cmake version must be at least 3.10.1 due to breaking changes with vs2017 and boost; cmake won't be able to detect bosos
  1. Install NASM from http://www.nasm.us/. Make sure it's on your %PATH% in the working terminal
