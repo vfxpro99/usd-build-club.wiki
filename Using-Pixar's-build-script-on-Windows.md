@@ -1,24 +1,38 @@
 There are several prerequisites for building USD with Pixar's script found at USD/build_scripts/build_usd.py
 
-These steps are tested with VS2015 and VS2017. Be sure you run all steps from within the VS2015/VS2017 x64 Native Tools Command Prompt. Running from within a different shell can cause difficult to trace problems.
+These steps are tested with VS2017 and VS2019.
 
-It is a good idea to verify the success of each installation from within the x64 command prompt before proceeding to the next.
+It is necessary to have the cmd.exe shell environment configured for Visual Studio. You can either run the VS2017/VS2019 x64 Native Tools Command Prompt as appropriate or you can invoke the appropriate configuration script from you shell of choice. For VS2017, the script is:
+
+```bat
+C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvarsall.bat
+```
+
+for VS2019, the script is:
+```bat
+c:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat
+```
+
+If you are new to this kind of build it is a good idea to verify the success of each installation from within the shell before proceeding to the next.
+
+If you are not sure which Python (2 or 3) you want to use, pick 3.
 
  1. Install CMake and make sure its on your %PATH%
- 1. Install the 64 bit version of Python 2.7.x and Pip. When using the python.msi installer, installing pip, and putting Python in %PATH% are both options that should be selected.
- 1. pip install PySide
- 1. pip install jinja2
- 1. Ensure PySide tools (in python27/scripts) are visible on %PATH%. pip probably put it there already.
- 1. pip install pyopengl (required for usdview)
- 1. Install NASM from http://www.nasm.us/. Make sure it's on your %PATH% in the working terminal
- 1. Install 7-Zip, make sure 7z is on your %PATH% in the working terminal
-
+ 2. Install the 64 bit version of Python and Pip. When using the python.msi installer, select all of the advanced options, in order that you get development libraries, pip, and other crucial components. Allow the installer to put Python in your %PATH% variable.
+ 3. Quit the shell, and start a new one in order that Python is activated. Run run the vcvars batch file as appropriate.
+ 4. pip install PySide2
+ 5. pip install pyopengl
 
 Once the prerequisites above have been satisfied, follow the instructions in the USD readme.
 
 https://github.com/PixarAnimationStudios/USD/#3-run-the-script
 
 If there are issues, rerun the script with the -v flag in order to see what went wrong.
+
+Running Pixar's build script from within a Python virtualenv
+------------------------------------------------------------
+Create the virtual env. Copy your Python's include directory, and the libs directory into the virtual environment such that they are siblings to the Lib directory. Activate the virtual env, then follow the steps above.
+
 
 Developing your own schemas
 ---------------------------
