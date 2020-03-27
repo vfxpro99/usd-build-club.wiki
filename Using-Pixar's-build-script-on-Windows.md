@@ -19,9 +19,11 @@ If you are not sure which Python (2 or 3) you want to use? If you are on the mas
 
  1. Install CMake and make sure its on your %PATH%
  2. Install the 64 bit version of Python and Pip. When using the python.msi installer, select all of the advanced options, in order that you get development libraries, pip, and other crucial components. Allow the installer to put Python in your %PATH% variable.
- 3. Quit the shell, and start a new one in order that Python is activated. Run run the vcvars batch file as appropriate.
+ 3. Quit the shell, and start a new one as Administrator
  4. pip install PySide2
  5. pip install pyopengl
+ 6. quit the shell, start again, not as Administrator.
+ 7. Run the vcvars batch file as appropriate.
 
 Once the prerequisites above have been satisfied, follow the instructions in the USD readme.
 
