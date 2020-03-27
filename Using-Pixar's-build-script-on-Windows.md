@@ -15,7 +15,7 @@ c:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build
 
 If you are new to this kind of build it is a good idea to verify the success of each installation from within the shell before proceeding to the next.
 
-If you are not sure which Python (2 or 3) you want to use, pick 3.
+If you are not sure which Python (2 or 3) you want to use? If you are on the master branch, pick 2. If you are on the dev branch and have no compelling reason to use Python 2, pick Python 3.
 
  1. Install CMake and make sure its on your %PATH%
  2. Install the 64 bit version of Python and Pip. When using the python.msi installer, select all of the advanced options, in order that you get development libraries, pip, and other crucial components. Allow the installer to put Python in your %PATH% variable.
