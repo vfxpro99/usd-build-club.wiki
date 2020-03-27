@@ -31,7 +31,9 @@ If there are issues, rerun the script with the -v flag in order to see what went
 
 Running Pixar's build script from within a Python virtualenv
 ------------------------------------------------------------
+Work in progress - not fully functional yet.
 Create the virtual env. Copy your Python's include directory, and the libs directory into the virtual environment such that they are siblings to the Lib directory. Activate the virtual env, then follow the steps above.
+
 
 
 Developing your own schemas
