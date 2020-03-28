@@ -15,7 +15,7 @@ c:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build
 
 If you are new to this kind of build it is a good idea to verify the success of each installation from within the shell before proceeding to the next.
 
-If you are not sure which Python (2 or 3) you want to use? If you are on the master branch, pick 2. If you are on the dev branch and are motivated to help get USD running under Python3, pick 3 otherwise 2.
+If you are not sure which Python (2 or 3) you want to use? If you are on the master branch, your only choice is Python 2.7 or 2.8. If you are on the dev branch, Python 3.7 and Python 2.7 or 2.8 are options. Python 3.8 has breaking changes that haven't been accommodated in USD yet (https://bugs.python.org/issue36085).
 
  1. Install CMake and make sure its on your %PATH%. For Visual Studio 2019, you'll need at least CMake 3.17, and for 2017, at least 3.14. Using an older CMake will result in problems during the build (boost building will fail).
  2. Install the 64 bit version of Python and Pip. When using the python.msi installer, select all of the advanced options, in order that you get development libraries, pip, and other crucial components. Allow the installer to put Python in your %PATH% variable.
