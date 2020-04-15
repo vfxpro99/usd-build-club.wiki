@@ -58,9 +58,3 @@ import sys
 sys.path.append("/path/to/usd-20.05-env/lib/python")
 ```
 
-## Next, packaging on Mac with Platypus.
-
-https://sveinbjorn.org/platypus
-https://sveinbjorn.org/files/software/platypus.zip
-
-copy everything but the USD SDK directories
