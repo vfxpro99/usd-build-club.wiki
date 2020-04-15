@@ -58,3 +58,6 @@ import sys
 sys.path.append("/path/to/usd-20.05-env/lib/python")
 ```
 
+## Issues
+
+These steps have been shown to work on MacOS and Windows, but not yet on Linux. See this issue: https://github.com/PixarAnimationStudios/USD/issues/1162
