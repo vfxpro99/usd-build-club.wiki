@@ -1,8 +1,13 @@
 
+-- how to install python
+-- how to install virtualenv
+
 git checkout dev
 
 pip install PySide2
 pip install pyopengl
+
+
 
 Create the virtual env. Copy your Python's include directory, and the libs directory into the virtual environment such that they are siblings to the Lib directory. Activate the virtual env, then follow the steps above.
 
