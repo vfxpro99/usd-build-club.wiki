@@ -1,6 +1,8 @@
 
 # Python and virtualenv
 
+For the purposes of this tutorial, we are going to assume that all our work is going to happen in ```/Users/me/usd-sandbox``` where ```me``` is standing in for your username. If it's necessary that you be in a particular directory, the instructions will have a possibly redundant ```cd``` instruction in them.
+
 Building USD in a virtualenv is most robust when the installation is completely self-contained and does not rely on globally available resources, such as a system installation of Python. A good way to achieve this is to install a version of Python in a non-global place, using an installer from [https://python.org](https://python.org). Install virtualenv, and USD's other prerequisites as follows:
 
 ```
@@ -18,35 +20,53 @@ You will need to create a virtualenv once, and you will subsequently activate it
 I suggest naming the virtual env something like usd-20.05-env. Create it as follows:
 
 ```
-cd /where/I/want/the/env
+cd /Users/me/usd-sandbox
 virtualenv usd-20.05-env
 ```
 
 Activate it on mac or linux using the activate script.
 
 ```
-source usd-20.05-env/bin/activate
+source /Users/me/usd-sandbox/usd-20.05-env/bin/activate
 ```
 
-Typing ```which python``` should allow you to verify that the python in use is within the usd-20.05-env directory hierarchy. Whenever you need to leave this environment you can either close your shell, or source the deactivate script.
+Typing ```which python``` should allow you to verify that the python in use is within the usd-20.05-env directory hierarchy. In our case, ```/Users/me/usd-sandbox/usd-20.05-env/bin/python```. Whenever you need to leave this environment you can either close your shell, or source the deactivate script, i.e. ```/Users/me/usd-sandbox/usd-20.05-env/bin/deactivate```.
 
 Windows is similar, except there are batch files.
 
-After your virtual environment is created, copy your Python's include directory, and the python library itself into the environment. On Mac, the python library is named ```libpython2.7.dylib``` or similar, depending on your Python version. The result should be
+After your virtual environment is created, verify that the following files exist.
 
 ```
-+--/ usd-20.05-env
+/Users/me/usd-sandbox/usd-20.05-env/
    +--- ...
-   +---/include
-   +---/lib
+   +---/include/
+       +--- ...
+       +--- pyconfig.h
+   +---/lib/
        +--- ...
        +--- libpython2.7.dylib
 ```
 
-Now that the environment has been created, set up, and activated, build USD.
+If not, you will need to copy them manually into those locations.
+
+## Clone USD
 
 ```
-python /path/to/USD/build_scripts/build_usd.py -v /path/to/usd-20.05-env
+cd /Users/me/usd-sandbox
+git clone https://github.com/PixarAnimationStudios/USD.git
+```
+
+Ensure you are on the branch you wish to work with. For example, if you are working in the dev branch:
+
+```
+cd USD
+git checkout dev
+```
+
+Now that the environment has been created, set up, and activated, build USD:
+
+```
+python /Users/me/usd-sandbox/USD/build_scripts/build_usd.py -v /Users/me/usd-sandbox/usd-20.05-env
 ```
 
 ## Hack all the things
@@ -55,7 +75,7 @@ When the dust settles, you are almost done. Set PATH as instructed by the build 
 
 ```
 import sys
-sys.path.append("/path/to/usd-20.05-env/lib/python")
+sys.path.append("/Users/me/usd-20.05-env/lib/python")
 ```
 
 ## Issues
