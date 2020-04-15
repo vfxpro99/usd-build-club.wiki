@@ -3,6 +3,10 @@
 
 For the purposes of this tutorial, we are going to assume that all our work is going to happen in ```/Users/me/usd-sandbox``` where ```me``` is standing in for your username. If it's necessary that you be in a particular directory, the instructions will have a possibly redundant ```cd``` instruction in them.
 
+## CMake
+
+Before you start, make sure that cmake 3.12 or newer are installed on your machine, and active in your path. You can verify it by typing ```cmake --version```.
+
 Building USD in a virtualenv is most robust when the installation is completely self-contained and does not rely on globally available resources, such as a system installation of Python. A good way to achieve this is to install a version of Python in a non-global place, using an installer from [https://python.org](https://python.org). Install virtualenv, and USD's other prerequisites as follows:
 
 ```
