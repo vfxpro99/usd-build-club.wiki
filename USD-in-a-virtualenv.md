@@ -55,6 +55,16 @@ If not, you will need to copy them manually into those locations.
 
 ## USD Python prerequisites
 
+It is possible that pip is not functional in the virtualenv for reasons outside of your control. To test this, ```cd /Users/me/usd-sandbox/usd-20.05-env/bin``` and type ```pip```. If pip isn't recognized as a command, we need to install pip into the environment. You may need to sudo.
+
+```
+cd /Users/me/usd-sandbox/usd-20.05-env/bin
+curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+python get-pip.py
+```
+
+After this step, running ```pip``` should succeed.
+
 Install USD's pythonic preferences into the active virtual environment.
 
 ```
