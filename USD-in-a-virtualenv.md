@@ -9,12 +9,10 @@ Before you start, make sure that cmake 3.12 or newer are installed on your machi
 
 ## Python prerequisites
 
-Building USD in a virtualenv is most robust when the installation is completely self-contained and does not rely on globally available resources, such as a system installation of Python. A good way to achieve this is to install a version of Python in a non-global place, using an installer from [https://python.org](https://python.org). Install virtualenv, and USD's other prerequisites as follows:
+Building USD in a virtualenv is most robust when the installation is completely self-contained and does not rely on globally available resources, such as a system installation of Python. A good way to achieve this is to install a version of Python in a non-global place, using an installer from [https://python.org](https://python.org). Install virtualenv:
 
 ```
 pip install virtualenv
-pip install PySide2
-pip install pyopengl
 ```
 
 # A virtualenv for USD
@@ -54,6 +52,15 @@ After your virtual environment is created, verify that the following files exist
 ```
 
 If not, you will need to copy them manually into those locations.
+
+## USD Python prerequisites
+
+Install USD's pythonic preferences into the active virtual environment.
+
+```
+pip install PySide2
+pip install pyopengl
+```
 
 ## Clone USD
 
