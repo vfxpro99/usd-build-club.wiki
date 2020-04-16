@@ -69,7 +69,7 @@ Install USD's pythonic preferences into the active virtual environment. Note tha
 
 ```
 pip install PySide2 -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
-pip install pyopengl -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
+pip install PyOpenGL -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
 ```
 
 ## Clone USD
