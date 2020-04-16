@@ -19,7 +19,7 @@ pip install virtualenv
 
 You will need to create a virtualenv once, and you will subsequently activate it whenever you wish use that environment for development or running usd tools.
 
-## Creating the virtual env
+### Create the virtual env
 
 I suggest naming the virtual env something like usd-20.05-env. Create it as follows:
 
@@ -27,6 +27,8 @@ I suggest naming the virtual env something like usd-20.05-env. Create it as foll
 cd /Users/me/usd-sandbox
 virtualenv usd-20.05-env
 ```
+
+### Activate the virtual env
 
 Activate it on mac or linux using the activate script.
 
@@ -37,6 +39,8 @@ source /Users/me/usd-sandbox/usd-20.05-env/bin/activate
 Typing ```which python``` should allow you to verify that the python in use is within the usd-20.05-env directory hierarchy. In our case, ```/Users/me/usd-sandbox/usd-20.05-env/bin/python```. Whenever you need to leave this environment you can either close your shell, or source the deactivate script, i.e. ```/Users/me/usd-sandbox/usd-20.05-env/bin/deactivate```.
 
 Windows is similar, except there are batch files.
+
+### Add missing pieces of the virtualenv
 
 After your virtual environment is created, verify that the following files exist.
 
@@ -55,6 +59,8 @@ If not, you will need to copy them manually into those locations.
 
 ## USD Python prerequisites
 
+### pip
+
 It is possible that pip is not functional in the virtualenv for reasons outside of your control. To test this, ```cd /Users/me/usd-sandbox/usd-20.05-env/bin``` and type ```pip```. If pip isn't recognized as a command, we need to install pip into the environment. You may need to sudo.
 
 ```
@@ -64,6 +70,8 @@ python get-pip.py
 ```
 
 After this step, running ```pip``` should succeed.
+
+### Pythonic Prerequisites
 
 Install USD's pythonic preferences into the active virtual environment. Note that by default, pip will install packages in the virtualenv, in a location that the virtual env cannot actually see them without creating .pth files. Let's avoid that issue, and instruct pip to install the packages into the site-packages folder. If you are using Python 2.7, this will look like this:
 
@@ -86,7 +94,9 @@ cd USD
 git checkout dev
 ```
 
-Now that the environment has been created, set up, and activated, build USD:
+## Build
+
+Now that the environment has been created, set up, activated, and cloned, build USD:
 
 ```
 python /Users/me/usd-sandbox/USD/build_scripts/build_usd.py -v /Users/me/usd-sandbox/usd-20.05-env
