@@ -65,11 +65,11 @@ python get-pip.py
 
 After this step, running ```pip``` should succeed.
 
-Install USD's pythonic preferences into the active virtual environment.
+Install USD's pythonic preferences into the active virtual environment. Note that by default, pip will install packages in the virtualenv, in a location that the virtual env cannot actually see them without creating .pth files. Let's avoid that issue, and instruct pip to install the packages into the site-packages folder. If you are using Python 2.7, this will look like this:
 
 ```
-pip install PySide2
-pip install pyopengl
+pip install PySide2 -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
+pip install pyopengl -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
 ```
 
 ## Clone USD
