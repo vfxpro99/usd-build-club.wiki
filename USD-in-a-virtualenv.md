@@ -82,6 +82,15 @@ pip install PySide2 -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-pa
 pip install PyOpenGL -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
 ```
 
+Note! -d is not an option in some versions of pip. If the preceding lines result in an error, the much simpler commands should work:
+
+```
+pip install PySide2
+pip install OpenGL
+```
+
+Double check lib/python2.7/site-packages to verify that PySide2, shiboken, and PyOpenGL actually landed there. If they didn't please file an issue on usd-build-club.
+
 ## Clone USD
 
 ```
