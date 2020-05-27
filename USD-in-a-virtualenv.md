@@ -1,7 +1,12 @@
 
 # Python and virtualenv
 
-For the purposes of this tutorial, we are going to assume that all our work is going to happen in ```/Users/me/usd-sandbox``` where ```me``` is standing in for your username. If it's necessary that you be in a particular directory, the instructions will have a possibly redundant ```cd``` instruction in them.
+For the purposes of this tutorial, we are going to assume that all our work is going to happen in ```$HOME/usd-sandbox```. We are also going to set an environment variable indicating the root of your virtual env. You can name it as you wish, here's one possibility.
+
+```sh
+USDVENVNAME=venv-27May
+USDVENV=$HOME/usd-sandbox/$USDVENVNAME
+```
 
 ## CMake
 
@@ -24,8 +29,8 @@ You will need to create a virtualenv once, and you will subsequently activate it
 I suggest naming the virtual env something like usd-20.05-env. Create it as follows:
 
 ```
-cd /Users/me/usd-sandbox
-virtualenv usd-20.05-env
+cd $HOME/usd-sandbox
+virtualenv $USDVENVNAME
 ```
 
 ### Activate the virtual env
@@ -33,10 +38,10 @@ virtualenv usd-20.05-env
 Activate it on mac or linux using the activate script.
 
 ```
-source /Users/me/usd-sandbox/usd-20.05-env/bin/activate
+source $USDVENV/bin/activate
 ```
 
-Typing ```which python``` should allow you to verify that the python in use is within the usd-20.05-env directory hierarchy. In our case, ```/Users/me/usd-sandbox/usd-20.05-env/bin/python```. Whenever you need to leave this environment you can either close your shell, or source the deactivate script, i.e. ```/Users/me/usd-sandbox/usd-20.05-env/bin/deactivate```.
+Typing ```which python``` should allow you to verify that the python in use is within the usd-20.05-env directory hierarchy. In our case, ```$USDVENV/bin/python```. Whenever you need to leave this environment you can either close your shell, or source the deactivate script, i.e. ```$USDVENV/bin/deactivate```.
 
 Windows is similar, except there are batch files.
 
@@ -45,7 +50,7 @@ Windows is similar, except there are batch files.
 After your virtual environment is created, verify that the following files exist.
 
 ```
-/Users/me/usd-sandbox/usd-20.05-env/
+$USDVENV/
    +--- ...
    +---/include/
        +--- ...
@@ -63,10 +68,10 @@ If the files are not there, you will need to copy them manually into those locat
 
 ### pip
 
-It is possible that pip is not functional in the virtualenv for reasons outside of your control. To test this, ```cd /Users/me/usd-sandbox/usd-20.05-env/bin``` and type ```pip```. If pip isn't recognized as a command, we need to install pip into the environment. You may need to sudo.
+It is possible that pip is not functional in the virtualenv for reasons outside of your control. To test this, ```cd $USDVENV/bin``` and type ```pip```. If pip isn't recognized as a command, we need to install pip into the environment. You may need to sudo.
 
 ```
-cd /Users/me/usd-sandbox/usd-20.05-env/bin
+cd $USDVENV/bin
 curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 python get-pip.py
 ```
@@ -78,8 +83,8 @@ After this step, running ```pip``` should succeed.
 Install USD's pythonic preferences into the active virtual environment. Note that by default, pip will install packages in the virtualenv, in a location that the virtual env cannot actually see them without creating .pth files. Let's avoid that issue, and instruct pip to install the packages into the site-packages folder. If you are using Python 2.7, this will look like this:
 
 ```
-pip install PySide2 -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
-pip install PyOpenGL -d /Users/me/usd-sandbox/usd-20.05-env/lib/python2.7/site-packages
+pip install PySide2 -d $USDVENV/lib/python2.7/site-packages
+pip install PyOpenGL -d $USDVENV/lib/python2.7/site-packages
 ```
 
 Note! -d is not an option in some versions of pip. If the preceding lines result in an error, the much simpler commands should work:
@@ -89,12 +94,12 @@ pip install PySide2
 pip install OpenGL
 ```
 
-Double check lib/python2.7/site-packages to verify that PySide2, shiboken, and PyOpenGL actually landed there. If they didn't please file an issue on usd-build-club.
+Double check $USDVENV/lib/python2.7/site-packages to verify that PySide2, shiboken, and PyOpenGL actually landed there. If they didn't please file an issue on usd-build-club.
 
 ## Clone USD
 
 ```
-cd /Users/me/usd-sandbox
+cd $HOME/usd-sandbox
 git clone https://github.com/PixarAnimationStudios/USD.git
 ```
 
@@ -110,7 +115,7 @@ git checkout dev
 Now that the environment has been created, set up, activated, and cloned, build USD:
 
 ```
-python /Users/me/usd-sandbox/USD/build_scripts/build_usd.py -v /Users/me/usd-sandbox/usd-20.05-env
+python $HOME/usd-sandbox/USD/build_scripts/build_usd.py -v $USDVENV
 ```
 
 ## Hack all the things
@@ -119,7 +124,7 @@ When the dust settles, you are almost done. Set PATH as instructed by the build 
 
 ```
 import sys
-sys.path.append("/Users/me/usd-20.05-env/lib/python")
+sys.path.append("$USDVENV/lib/python")
 ```
 
 ## Issues
