@@ -120,11 +120,11 @@ python $HOME/usd-sandbox/USD/build_scripts/build_usd.py -v $USDVENV
 
 ## Hack all the things
 
-When the dust settles, you are almost done. Set PATH as instructed by the build output. Unfortunately virtualenvs completely ignore the PYTHONPATH environment variable. The last step therefore is to hack the scripts you want to use. For example, to run usdview, hack the usdview script as follows. Right after the import sys line, add
+When the dust settles, you are almost done. Set PATH as instructed by the build output. Unfortunately virtualenvs completely ignore the PYTHONPATH environment variable. The last step therefore is to hack the scripts you want to use. For example, to run usdview, hack the usdview script as follows. Right after the import sys line, add the following, substituting the actual contents of $USDVENV for XXX.
 
 ```
 import sys
-sys.path.append("$USDVENV/lib/python")
+sys.path.append("XXX/lib/python")
 ```
 
 ## Issues
