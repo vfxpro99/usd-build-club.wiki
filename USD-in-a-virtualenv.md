@@ -55,6 +55,8 @@ After your virtual environment is created, verify that the following files exist
        +--- libpython2.7.dylib
 ```
 
+Depending on the phase of the moon, include and lib may be nested one layer deeper, in a directory indicating python version such as ```+---/python27```. "Phase of the moon" means that the implementation details change underfoot frequently, so it's always necessary to double check.
+
 If not, you will need to copy them manually into those locations.
 
 ## USD Python prerequisites
